@@ -1,5 +1,3 @@
-# RNG Module Development
-
 In this part of the documentation, the development environment is set up, and the RNG kernel module is developed. 
 
 ## Setting up Raspberry Pi
