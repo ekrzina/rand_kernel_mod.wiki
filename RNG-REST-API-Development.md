@@ -24,7 +24,9 @@ To start the application, the following command line is used:
 ./rngapi
 ```
 
-The application will now serve on port 23
+The application will now serve on the IP address `192.168.1.104:2315`. The application successfully reads the kernel module's randomly generated numbers.
+
+![image](https://github.com/user-attachments/assets/547b8ad8-197e-48fb-9f97-d37c0a03c4ea)
 
 Three tests for the REST API application have been created. To run the unit tests in Go, the following line is used in the terminal:
 
@@ -39,3 +41,5 @@ This will test all the Go unit tests in the Go project. This outputs the followi
 The displayed status `ok` means that all tests have passed.
 
 ## 3. Reflection
+
+In this section, a REST API in the Go programming language was developed and cross-compiled to the Raspberry Pi 5 model. The module was compiled with Raspberry Pi's architecture in mind, and the Go application was developed so that it reads from the developed kernel. Unit tests for serving the application and reading a temporary file were created to test whether the application works as intended. GIN was used as a framework for serving the data in JSON format. No challenges have been encountered.
