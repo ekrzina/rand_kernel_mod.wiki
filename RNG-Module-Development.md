@@ -19,6 +19,7 @@ The device will work in headless mode, so an empty `ssh` file is created and add
 ```
 ssh raspel@192.168.1.104
 ```
+The necessary development modules are downloaded. The application developed as a kernel module can be found in the code section.
 
 ## Cross-Compiling the Module
 
