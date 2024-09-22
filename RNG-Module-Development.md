@@ -56,10 +56,6 @@ MODULE OUTPUT SCREENSHOT
 
 ## 3. Reflection
 
-Building this application, I've learned how to flash a Raspberry PI OS to a Raspberry Pi device, connect to the Raspberry Pi device and how to set up the environment in headless mode by connecting the device to the same WiFi network as my host device via a Linux Ubuntu terminal. 
-
-Most challenges I've encountered in this section was connecting to the Pi device as I didn't have a display device and could only work in headless mode. The first challenge was finding the IP address of the device connected to the WiFi, which was resolved by displaying the default WiFi gateway and checking all connected devices. Additionally, connecting to the device with the `ssh` command was challenging as new versions of Raspberry Pis disable enabling SSH automatically. This was resolved by physically adding a `ssh` file to the boot device of the SD card.
-
-I've also learned how to successfully set up a Raspberry Pi cross-compiler for a C application file. The challenging aspect here was setting up the necessary environment, including building the kernel before making the application files.
+In this section of the development, I've learned how to successfully set up a Raspberry Pi cross-compiler for a C application file and learned how to use the `kernel.h` header file and `profcs`. I've written code for the C programming language for generating a number and have exposed the number to the user space. The challenging aspect was setting up the necessary environment, including building the kernel before making the application files.
 
 Once the file has been cross-compiled, it was sent to the Raspberry Pi device using the `scp` command and loaded and tested successfully.
