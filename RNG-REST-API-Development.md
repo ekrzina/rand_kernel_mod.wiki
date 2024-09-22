@@ -26,7 +26,7 @@ To start the application, the following command line is used:
 
 The application will now serve on port 23
 
-To run the unit tests in Go, the following line is used in the terminal:
+Three tests for the REST API application have been created. To run the unit tests in Go, the following line is used in the terminal:
 
 ```
 go test ./...
@@ -34,7 +34,8 @@ go test ./...
 
 This will test all the Go unit tests in the Go project. This outputs the following response:
 
-RESPONSE
+![image](https://github.com/user-attachments/assets/bed68840-d6b4-4225-9b3a-534d70e42d86)
 
+The displayed status `ok` means that all tests have passed.
 
 ## 3. Reflection
