@@ -2,6 +2,6 @@ In this part of the documentation, the development REST API for displaying the r
 
 ## 1. Cross-compiling the application
 
-## 2. 
+## 2. Loading and Testing the Module on Raspberry Pi
 
 ## 3. Reflection
