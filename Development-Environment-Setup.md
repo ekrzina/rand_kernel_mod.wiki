@@ -19,7 +19,7 @@ The device will work in headless mode, so an empty `ssh` file is created and add
 ```
 ssh raspel@192.168.1.104
 ```
-The necessary development modules are downloaded. The application developed as a kernel module can be found in the code section. It's also necessary to download kernel modules for the Raspberry Pi on the device.
+The necessary development modules are downloaded. The application developed as a kernel module can be found in the code section. It's also necessary to download kernel modules for the Raspberry Pi on the device. This is done for the C programming language. For the REST API, Go is downloaded and set up.
 
 ## 2. Reflection
 
