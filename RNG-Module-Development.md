@@ -20,6 +20,13 @@ After finishing the process, the SD card is inserted into the Pi device and the 
 
 ## Cross-Compiling the Module
 
+For cross-compilation of the module, the following lines of code are needed for Raspberry PI 5:
+
+```
+cd linux
+KERNEL=kernel_2712
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- bcm2712_defconfig
+```
 
 ## Reflection
 
