@@ -12,7 +12,7 @@ For the assignment, a Raspberry Pi 5 model and a SD card was used. To set up the
 
 The software enables writing the OS to the SD card. The OS was also customized to connect automatically to a WiFi so that the host will be able to each the Raspberry Pi device via WLAN.
 
-After finishing the process, the SD card is inserted into the Pi device and the device is booted up. For the development of the kernel module, WSL Ubuntu was used. Instructions on how to natively build a kernel can be found [here](https://www.raspberrypi.com/documentation/computers/linux_kernel.html).
+After finishing the process, the SD card is inserted into the Pi device and the device is booted up. For the development of the kernel module, Linux Ubuntu was used. Instructions on how to natively build a kernel can be found [here](https://www.raspberrypi.com/documentation/computers/linux_kernel.html).
 
 The device will work in headless mode, so an empty `ssh` file is created and added to the SD card. With this change, the IP address of the device is found via WiFi and another terminal is used to connect to the device. 
 
@@ -30,18 +30,25 @@ KERNEL=kernel_2712
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- bcm2712_defconfig
 ```
 
-![Snimka zaslona 2024-09-22 123435](https://github.com/user-attachments/assets/23d16323-2914-4a1f-9fff-c82be065dbfe)
+![Snimka zaslona 2024-09-22 123435](https://github.com/user-attachments/assets/a5e2c8bc-edc1-4f75-a24a-72e7378b3ce6)
 
-The next step is to compile the kernel and modules. This is done with the following line of code inside the `/linux` directory:
+The kernel is built used the following line:
 
 ```
-make -j$(nproc) ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc)
 ```
 
-Now, the Makefile available in the code section is created with the path to the cross-compiler set. The `make command` creates the module, which is then transferred to the Raspberry Pi device.
+Now, the Makefile available in the `code` section is created with the configuration to the cross-compiler set. The `make` command creates the module, which is then transferred to the Raspberry Pi device.
 
 ## Compiling, Loading and Testing the Module
 
 
 ## Reflection
 
+Building this application, I've learned how to flash a Raspberry PI OS to a Raspberry Pi device, connect to the Raspberry Pi device and how to set up the environment in headless mode by connecting the device to the same WiFi network as my host device via a Linux Ubuntu terminal. 
+
+Most challenges I've encountered in this section was connecting to the Pi device as I didn't have a display device and could only work in headless mode. The first challenge was finding the IP address of the device connected to the WiFi, which was resolved by displaying the default WiFi gateway and checking all connected devices. Additionally, connecting to the device with the `ssh` command was challenging as new versions of Raspberry Pis disable enabling SSH automatically. This was resolved by physically adding a `ssh` file to the boot device of the SD card.
+
+I've also learned how to successfully set up a Raspberry Pi cross-compiler for a C application file. The challenging aspect here was setting up the necessary environment, including building the kernel before making the application files.
+
+Once the file has been cross-compiled, it was sent to the Raspberry Pi device using the `scp` command and loaded and tested successfully.
