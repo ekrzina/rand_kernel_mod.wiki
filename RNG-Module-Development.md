@@ -44,19 +44,19 @@ sudo insmod rngen.ko
 
 ```
 
+To retrieve the latest kernel messages of the loaded module, the following line of code is used:
+
+```
+ dmesg | tail
+```
+
 To read from the `proc` file, this line is used:
 
 ```
 cat /proc/rngen
 ```
 
-To retrieve the latest kernel messages, the following line of code is used:
-
-```
- dmesg | tail
-```
-
-MODULE OUTPUT SCREENSHOT
+![image](https://github.com/user-attachments/assets/77e52987-f769-42d9-bf1f-e3d70a010bb9)
 
 ## 3. Reflection
 
