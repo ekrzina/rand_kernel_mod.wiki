@@ -12,7 +12,7 @@ For the assignment, a Raspberry Pi 5 model and a SD card was used. To set up the
 
 The software enables writing the OS to the SD card. The OS was also customized to connect automatically to a WiFi so that the host will be able to each the Raspberry Pi device via WLAN.
 
-After finishing the process, the SD card is inserted into the Pi device and the device is booted up. For the development of the kernel module, WSL Ubuntu was used.
+After finishing the process, the SD card is inserted into the Pi device and the device is booted up. For the development of the kernel module, WSL Ubuntu was used. Instructions on how to natively build a kernel can be found [here](https://www.raspberrypi.com/documentation/computers/linux_kernel.html).
 
 
 ## Compiling, Loading and Testing the Module
