@@ -41,7 +41,6 @@ To start the module, the following lines are used:
 ```
 cd /home/raspel/
 sudo insmod rngen.ko
-
 ```
 
 To retrieve the latest kernel messages of the loaded module, the following line of code is used:
