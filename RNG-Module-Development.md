@@ -17,6 +17,6 @@ The software enables writing the OS to the SD card. The OS was also customized t
 After finishing the process, the SD card is inserted into the Pi device and the device is booted up.
 
 
-![IMG_20240922_100702](https://github.com/user-attachments/assets/93e32cb5-267d-44dc-bb9c-b0436541da54 | width=60)
+![IMG_20240922_100702](https://github.com/user-attachments/assets/93e32cb5-267d-44dc-bb9c-b0436541da54 = 250x)
 
 
