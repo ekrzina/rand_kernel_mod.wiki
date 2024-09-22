@@ -1,6 +1,6 @@
 In this part of the documentation, the development environment is set up, and the RNG kernel module is developed. 
 
-## Setting up Development Environment
+## 1. Setting up Development Environment
 
 For the assignment, a Raspberry Pi 5 model and a SD card was used. To set up the Raspberry Pi, a Raspberry Pi OS needs to be flashed to the SD card, which is then inserted into the Raspberry Pi device. To that end, the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) was used on the host device. The application is downloaded and the following options are selected:
 
@@ -21,7 +21,7 @@ ssh raspel@192.168.1.104
 ```
 The necessary development modules are downloaded. The application developed as a kernel module can be found in the code section. It's also necessary to download kernel modules for the Raspberry Pi on the device.
 
-## Cross-Compiling the Module
+## 2. Cross-Compiling the Module
 
 For cross-compilation of the module, the following lines of code are needed for Raspberry PI 5:
 
@@ -41,10 +41,41 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc)
 
 Now, the Makefile available in the `code` section is created with the configuration to the cross-compiler set. The `make` command creates the module, which is then transferred to the Raspberry Pi device.
 
-## Compiling, Loading and Testing the Module
+SCREENSHOT OF SUCCESS CROSS-COMPILE
 
+## 3. Loading and Testing the Module on Raspberry Pi
 
-## Reflection
+To load the module to the Raspberry Pi, the following line of code is used after successful compilation:
+
+```
+scp rngen.ko raspel@192.168.1.104:/home/raspel/
+```
+
+This code copies the `.ko` kernel object file for the random number generator module and sends it to the Raspberry Pi device to the user directory.
+
+To start the module, the following lines are used:
+
+```
+cd /home/raspel/
+sudo insmod rngen.ko
+
+```
+
+To read from the `proc` file, this line is used:
+
+```
+cat /proc/rngen
+```
+
+To retrieve the latest kernel messages, the following line of code is used:
+
+```
+ dmesg | tail
+```
+
+MODULE OUTPUT SCREENSHOT
+
+## 4. Reflection
 
 Building this application, I've learned how to flash a Raspberry PI OS to a Raspberry Pi device, connect to the Raspberry Pi device and how to set up the environment in headless mode by connecting the device to the same WiFi network as my host device via a Linux Ubuntu terminal. 
 
