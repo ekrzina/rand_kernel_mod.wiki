@@ -22,6 +22,10 @@ Now, the Makefile available in the `code` section is created with the configurat
 
 ![image](https://github.com/user-attachments/assets/745e1e78-fca6-4610-b1f6-71175b5c79fc)
 
+To check module info, `modinfo` can be used. This outputs the filename, author, description, license, source version, depends, name and vermagic of the file. The `file` command can also be used to check the file specifics.
+
+![image](https://github.com/user-attachments/assets/96b6e786-71f4-4f8f-b133-866f570972ae)
+
 ## 2. Loading and Testing the Module on Raspberry Pi
 
 To load the module to the Raspberry Pi, the following line of code is used after successful compilation:
