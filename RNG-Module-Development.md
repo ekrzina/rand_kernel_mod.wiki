@@ -20,7 +20,7 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc)
 
 Now, the Makefile available in the `code` section is created with the configuration to the cross-compiler set. The `make` command creates the module, which is then transferred to the Raspberry Pi device.
 
-SCREENSHOT OF SUCCESS CROSS-COMPILE
+![image](https://github.com/user-attachments/assets/745e1e78-fca6-4610-b1f6-71175b5c79fc)
 
 ## 2. Loading and Testing the Module on Raspberry Pi
 
