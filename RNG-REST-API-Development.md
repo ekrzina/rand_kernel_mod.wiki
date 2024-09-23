@@ -2,7 +2,7 @@ In this part of the documentation, the development of the REST API for displayin
 
 ## 1. Cross-compiling the Application
 
-The Go cross-compilation process is done using the Go built-in feature for compiling for different systems. The following line of code creates a Linux file which uses the ARMv7 processor for Linux and names the build file `rngapi`.
+The Go cross-compilation process is done using the Go built-in feature for compiling for different systems. The following line of code creates a Linux file which uses the ARMv7 processor for Linux and names the build file `rngapi` while inside the `rest-api-go/cmd` directory.
 
 ```
 GOARCH=arm GOARM=7 GOOS=linux go build -o rngapi
