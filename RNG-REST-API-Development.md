@@ -24,7 +24,7 @@ To start the application, the following command line is used:
 ./rngapi
 ```
 
-The application will now serve on the IP address `192.168.1.104:2315/randnumber`. The application successfully reads the kernel module's randomly generated numbers.
+The application will now serve on the IP address `192.168.1.104:2315/randnumber`. The application successfully reads the kernel module's randomly generated numbers. Each call to the REST API generates a new random number.
 
 ![image](https://github.com/user-attachments/assets/547b8ad8-197e-48fb-9f97-d37c0a03c4ea)
 
