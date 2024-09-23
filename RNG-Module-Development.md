@@ -10,6 +10,8 @@ KERNEL=kernel_2712
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- bcm2712_defconfig
 ```
 
+To fetch the kernel version of the Raspberry Pi device, the command `uname -r` can be used.
+
 ![Snimka zaslona 2024-09-22 123435](https://github.com/user-attachments/assets/a5e2c8bc-edc1-4f75-a24a-72e7378b3ce6)
 
 Before building the code developed in C, the kernel with its current configuration needs to be built. The kernel is built used the following line:
