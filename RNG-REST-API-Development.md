@@ -10,8 +10,7 @@ GOARCH=arm GOARM=7 GOOS=linux go build -o rngapi
 
 This will download all the necessary dependencies for the application and create a `rngapi` application for Linux ARM7.
 
-![image](https://github.com/user-attachments/assets/b61e497b-81b5-4dd5-afd0-270e5ba9e907)
-
+![image](https://github.com/user-attachments/assets/3e258518-68c4-4c37-bef4-f50f79466740)
 
 This file is then transferred to the Raspberry Pi device using the following command line:
 
