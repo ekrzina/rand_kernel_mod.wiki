@@ -1,4 +1,4 @@
-In this part of the documentation, the cross-compilation of the created kernel module is explained and the functionality of the kernel module is shown.
+In this part of the documentation, the cross-compilation of the created kernel module is explained and the functionality of the kernel module is shown. See the code for the kernel module application [here](https://github.com/ekrzina/rand_kernel_mod/tree/main/rng_module_c).
 
 ## 1. Cross-Compiling the Module
 
