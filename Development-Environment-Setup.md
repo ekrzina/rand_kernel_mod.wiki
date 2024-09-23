@@ -2,7 +2,9 @@ In this part of the documentation, the setup for the development environment is 
 
 ## 1. Setting up the Environment
 
-For the assignment, a Raspberry Pi 5 model and a SD card was used. To set up the Raspberry Pi, a Raspberry Pi OS needs to be flashed to the SD card, which is then inserted into the Raspberry Pi device. To that end, the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) was used on the host device. The application is downloaded and the following options are selected:
+### 1.1. Setting up Raspberry Pi
+
+For the assignment, a Raspberry Pi 5 model and a SD card was used. To set up the Raspberry Pi, a Raspberry Pi OS needs to be flashed an available SD card, which is then inserted into the Raspberry Pi device to boot up the OS. To that end, the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) was used on the host device. The application is downloaded and the following options are selected:
 
 * Raspberry Pi Device: `RASPBERRY PI 5`
 * Operating System: `RASPBERRY PI OS (64-BIT)`
@@ -10,16 +12,42 @@ For the assignment, a Raspberry Pi 5 model and a SD card was used. To set up the
 
 ![write](https://github.com/user-attachments/assets/6e0910b0-6252-48ca-82ef-9faa1f135376)
 
-The software enables writing the OS to the SD card. The OS was also customized to connect automatically to a WiFi so that the host will be able to each the Raspberry Pi device via WLAN.
+The software enables writing the OS to the SD card. The OS was also customized to connect automatically to a WLAN so that the Raspberry Pi device connects to the network on startup. That way, the host device will be able to reach the Raspberry Pi device via WLAN.
 
-After finishing the process, the SD card is inserted into the Pi device and the device is booted up. For the development of the kernel module, Linux Ubuntu was used. Instructions on how to natively build a kernel can be found [here](https://www.raspberrypi.com/documentation/computers/linux_kernel.html).
-
-The device will work in headless mode, so an empty `ssh` file is created and added to the SD card. With this change, the IP address of the device is found via WiFi and another terminal is used to connect to the device. 
+After finishing the process, the SD card is inserted into the Pi device and the device is booted up. For the development of the kernel module, Linux Ubuntu was used. Instructions on how to natively build a kernel can be found [here](https://www.raspberrypi.com/documentation/computers/linux_kernel.html). The device works in headless mode, so an empty `ssh` file is created and added to the SD card. With this change, the IP address of the device is found via WiFi and another terminal is used to connect to the device. 
 
 ```
 ssh raspel@192.168.1.104
 ```
-The necessary development modules are downloaded. The application developed as a kernel module can be found in the code section. It's also necessary to download kernel modules for the Raspberry Pi on the device. This is done for the C programming language. For the REST API, Go is downloaded and set up.
+
+### 1.2. Setting up Development Environment
+
+The development environment is set up on Linux Ubuntu. It's highly important to update the Linux packages as compatibility with new modules and devices is crucial. The following command is used:
+
+`sudo apt-get update`
+
+For development in C and kernel development by cross-compiling it, the following lines download all necessary files:
+
+```
+sudo apt install gcc
+sudo apt install build-essential
+
+sudo apt install bc bison flex libssl-dev make libc6-dev libncurses5-dev
+sudo apt install crossbuild-essential-arm64
+
+cd linux
+KERNEL=kernel_2712
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- bcm2712_defconfig
+```
+
+For development in Go, Go is downloaded, unpacked and the path to Go is exposed.
+
+```
+wget https://go.dev/dl/go1.23.1.linux-amd64.tar.gz
+rm -rf /usr/local/go && tar -C /usr/local -xzf go1.23.1.linux-amd64.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+go version
+```
 
 ## 2. Reflection
 
