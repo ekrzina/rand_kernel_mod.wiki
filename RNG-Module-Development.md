@@ -12,13 +12,13 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- bcm2712_defconfig
 
 ![Snimka zaslona 2024-09-22 123435](https://github.com/user-attachments/assets/a5e2c8bc-edc1-4f75-a24a-72e7378b3ce6)
 
-The kernel is built used the following line:
+Before building the code developed in C, the kernel with its current configuration needs to be built. The kernel is built used the following line:
 
 ```
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc)
 ```
 
-Now, the Makefile available in the `code` section is created with the configuration to the cross-compiler set. The `make` command creates the module, which is then transferred to the Raspberry Pi device.
+After building, the Makefile available in the `code` section is created with the configuration to the cross-compiler set. The `make` command creates the module, which is then transferred to the Raspberry Pi device.
 
 ![image](https://github.com/user-attachments/assets/745e1e78-fca6-4610-b1f6-71175b5c79fc)
 
@@ -59,6 +59,6 @@ cat /proc/rngen
 
 ## 3. Reflection
 
-In this section of the development, I've learned how to successfully set up a Raspberry Pi cross-compiler for a C application file and learned how to use the `kernel.h` header file and `profcs`. I've written code for the C programming language for generating a number and have exposed the number to the user space. The challenging aspect was setting up the necessary environment, including building the kernel before making the application files.
+In this section of the development, I've learned how to successfully set up a Raspberry Pi cross-compiler for a C application file and learned how to use the `kernel.h` header file and `profcs`. I've written code for the C programming language for generating a number and have exposed the number to the user space. The C file has an initialization function that prints kernel information once the module is inserted into the device's kernel, which can be seen by reading from `dmesg`. It also has a function that prints kernel information once the module is removed. The module has been given a license, a description and an author. The random number is generated using the `get_random_bytes` function, which is copied from the kernel space to the user space in the form of a character array if all data is read.
 
-Once the file has been cross-compiled, it was sent to the Raspberry Pi device using the `scp` command and loaded and tested successfully.
+The challenging aspect was setting up the necessary environment, including building the kernel before making the application files. Once the file has been cross-compiled, it was sent to the Raspberry Pi device using the `scp` command and loaded and tested successfully.
